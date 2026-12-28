@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Application</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Weather Application</h1>
+        <p>Check the current weather of any city.</p>
+
+        <form method="POST">
+            <input type="text" name="city"
+                   placeholder="Enter city name"
+                   required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if weather %}
+        <div class="weather-card">
+
+            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+
+            <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                 alt="Weather icon">
+
+            <h1>{{ weather.temperature }} °C</h1>
+
+            <h3>{{ weather.condition }}</h3>
+
+            <div class="details">
+                <p>Humidity: {{ weather.humidity }}%</p>
+                <p>Wind Speed: {{ weather.wind }} m/s</p>
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
